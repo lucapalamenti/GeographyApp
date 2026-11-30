@@ -36,13 +36,13 @@ export const transformRegionsOutline = document.getElementById('transform-region
 /** @type {SVGRectElement} */
 export const topLeft = transformRegionsOutline.querySelector("#resize-top-left");
 /** @type {SVGRectElement} */
-export const topRight = transformRegionsOutline.querySelector("#resize-top-left");
+export const topRight = transformRegionsOutline.querySelector("#resize-top-right");
 /** @type {SVGRectElement} */
-export const bottomLeft = transformRegionsOutline.querySelector("#resize-top-left");
+export const bottomLeft = transformRegionsOutline.querySelector("#resize-bottom-left");
 /** @type {SVGRectElement} */
-export const bottomRight = transformRegionsOutline.querySelector("#resize-top-left");
+export const bottomRight = transformRegionsOutline.querySelector("#resize-bottom-right");
 /** @type {SVGRectElement} */
-export const resizeBorder = transformRegionsOutline.querySelector("#resize-top-left");
+export const resizeBorder = transformRegionsOutline.querySelector("#resize-border");
 
 /** @type {HTMLDivElement} */
 export const selectedList = document.getElementById('selected-list');

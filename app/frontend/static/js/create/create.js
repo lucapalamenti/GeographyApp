@@ -11,8 +11,6 @@ import mapInteraction from "./mapInteraction.js";
 
 /** @type {Array<string>} */
 globalThis.regionTypes = [];
-/** @type {MMap} */
-let map;
 /** @type {ParentChildMap} */
 let regionMap;
 
@@ -41,13 +39,12 @@ mapTemplate.addEventListener('change', async e => {
     selectedList.style.display = "none";
     if ( mapTemplate.value >= 0 ) {
         // Get the chosen map and display it
-        map = new MMap( await APIClient.getMapById( mapTemplate.value ) );
+        const map = new MMap( await APIClient.getMapById( mapTemplate.value ) );
         regionMap = await populateSVG( map, svg );
         for ( const path of svg.querySelectorAll("PATH") ) {
             path.classList.add( "invisible" );
         }
         svg.appendChild( mapOutline );
-        mapInteraction.addRegionEventListeners();
         modificationButtonsPanel.style.visibility = "visible";
         mapContainer.hidden = false;
     } else {
