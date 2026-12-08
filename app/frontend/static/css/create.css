@@ -138,29 +138,21 @@ main {
             stroke-width: 0.25%;
         }
 
-        g#move-resize-regions-outline {
-            visibility: visible;
+        g#transform-regions-outline {
 
             rect.corner {
-                fill: red;
-            }
-            rect#resize-top-left {
-                
-            }
-            rect#resize-top-right {
-                
-            }
-            rect#resize-bottom-left {
-                
-            }
-            rect#resize-bottom-right {
-                
+                fill: rgba(0, 0, 0, 0.5);
+                width: 1%;
+                height: calc( 1% * 16 / 9 );
+                cursor: pointer;
+                transform-box: fill-box;
+                translate: -50% -50%;
             }
 
             rect#resize-border {
-                stroke: red;
-                stroke-width: 2px;
-                /* stroke-dasharray: "5,5"; */
+                stroke: rgba(0, 0, 0, 0.5);
+                fill: none;
+                stroke-width: 0.2%;
             }
         }
     }

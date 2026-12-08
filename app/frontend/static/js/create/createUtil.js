@@ -1,20 +1,27 @@
-import { svg, mapName, mapTemplate, mapOutline } from "./documentElements-create.js";
+import { svg, mapName, mapTemplate, mapOutline, transformRegionsOutline, resizeBorder, topLeft, topRight, bottomLeft, bottomRight } from "./documentElements-create.js";
 import { SVG_WIDTH, SVG_HEIGHT, SVG_PADDING } from "../variables.js";
 import { removeClassAll } from "../util/util.js";
 
 /**
- * Returns all Path elements that should be centered and visible on screen
+ * Returns the PATH elements for all selected Regions
  * @returns {Array<SVGPathElement>}
  */
-const getCenteredRegions = () => svg.querySelectorAll('PATH:is(.enabled, .disabled)');
+const getSelectedRegions = () => svg.querySelectorAll( 'PATH.selected' );
 
 /**
- * Find the minium and maximum X & Y values for all "centered" regions
+ * Returns the PATH elements for all Regions that should be centered and visible on screen
+ * @returns {Array<SVGPathElement>}
+ */
+const getCenteredRegions = () => svg.querySelectorAll( 'PATH:is(.enabled, .disabled)' );
+
+/**
+ * Find the minium and maximum X & Y values for the given regions
+ * @param {Array<SVGPathElement>} regions
  * @returns {import("../typeDefs/Types.js").MapBounds}
  */
-const findMinMax = () => {
+const findMinMax = ( regions ) => {
     let mapMinX = Infinity, mapMaxX = -Infinity, mapMinY = Infinity, mapMaxY = -Infinity;
-    for ( const path of getCenteredRegions() ) {
+    for ( const path of regions ) {
         const svgRect = path.getBBox();
         if ( svgRect.x < mapMinX ) mapMinX = svgRect.x;
         if ( svgRect.x + svgRect.width > mapMaxX ) mapMaxX = svgRect.x + svgRect.width;
@@ -39,10 +46,13 @@ function readyToCreate() {
         && svg.querySelectorAll('PATH.enabled').length > 1;
 }
 
-const deselectAll = () => removeClassAll( "selected", svg );
+function deselectAll() {
+    removeClassAll( "selected", svg );
+    transformRegionsOutline.style.visibility = "hidden";
+}
 
 const updateOutline = () => {
-    const minMax = findMinMax();
+    const minMax = findMinMax( getCenteredRegions() );
     const minX = minMax.mapMinX, maxX = minMax.mapMaxX, minY = minMax.mapMinY, maxY = minMax.mapMaxY;
     let tempWidth = maxX - minX;
     let tempHeight = maxY - minY;
@@ -67,13 +77,39 @@ const updateOutline = () => {
     mapOutline.setAttribute('height', height);
     mapOutline.setAttribute('x', x);
     mapOutline.setAttribute('y', y);
-    svg.appendChild( mapOutline );
 };
 
+function refreshRegionSelection() {
+    if ( getSelectedRegions().length > 0 ) {
+        // Update outline shapes
+        const minMax = findMinMax( getSelectedRegions() );
+        const minX = minMax.mapMinX, maxX = minMax.mapMaxX, minY = minMax.mapMinY, maxY = minMax.mapMaxY;
+        let width = maxX - minX;
+        let height = maxY - minY;
+        resizeBorder.setAttribute('width', width);
+        resizeBorder.setAttribute('height', height);
+        resizeBorder.setAttribute('x', minX);
+        resizeBorder.setAttribute('y', minY);
+        topLeft.setAttribute('x', minX);
+        topLeft.setAttribute('y', minY);
+        topRight.setAttribute('x', maxX);
+        topRight.setAttribute('y', minY);
+        bottomLeft.setAttribute('x', minX);
+        bottomLeft.setAttribute('y', maxY);
+        bottomRight.setAttribute('x', maxX);
+        bottomRight.setAttribute('y', maxY);
+        transformRegionsOutline.style.visibility = "visible";
+    } else {
+        transformRegionsOutline.style.visibility = "hidden";
+    }
+}
+
 export default {
+    getSelectedRegions,
     getCenteredRegions,
     findMinMax,
     readyToCreate,
     deselectAll,
-    updateOutline
+    updateOutline,
+    refreshRegionSelection,
 }

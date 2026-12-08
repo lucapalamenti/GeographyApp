@@ -19,8 +19,6 @@ export const mainButtons = document.getElementById('main-buttons');
 export const setRegionTypePanel = document.getElementById('set-region-type-panel');
 /** @type {HTMLButtonElement} */
 export const resetSelectionBtn = document.getElementById('reset-selection-btn');
-/** @type {HTMLButtonElement} */
-export const transformRegionsBtn = document.getElementById('transform-regions-btn');
 
 /** @type {HTMLInputElement} */
 export const showOutline = document.getElementById('show-outline');
@@ -34,15 +32,15 @@ export const mapOutline = document.getElementById('map-outline');
 /** @type {SVGGElement} */
 export const transformRegionsOutline = document.getElementById('transform-regions-outline');
 /** @type {SVGRectElement} */
-export const topLeft = transformRegionsOutline.querySelector("#resize-top-left");
+export const topLeft = document.getElementById("resize-top-left");
 /** @type {SVGRectElement} */
-export const topRight = transformRegionsOutline.querySelector("#resize-top-right");
+export const topRight = document.getElementById("resize-top-right");
 /** @type {SVGRectElement} */
-export const bottomLeft = transformRegionsOutline.querySelector("#resize-bottom-left");
+export const bottomLeft = document.getElementById("resize-bottom-left");
 /** @type {SVGRectElement} */
-export const bottomRight = transformRegionsOutline.querySelector("#resize-bottom-right");
+export const bottomRight = document.getElementById("resize-bottom-right");
 /** @type {SVGRectElement} */
-export const resizeBorder = transformRegionsOutline.querySelector("#resize-border");
+export const resizeBorder = document.getElementById("resize-border");
 
 /** @type {HTMLDivElement} */
 export const selectedList = document.getElementById('selected-list');

@@ -1,61 +1,65 @@
 import createUtil from "./createUtil.js";
 
-import { showOutline, setRegionTypePanel, mainButtons, resetSelectionBtn, mapOutline, svg, selectedList } from "./documentElements-create.js";
+import { showOutline, setRegionTypePanel, resetSelectionBtn, mapOutline, svg, selectedList, topLeft, topRight, bottomLeft, bottomRight } from "./documentElements-create.js";
 import { zoom } from "../mapManipulations.js";
-import { capitalizeFirst, idToInput, removeClassAll } from "../util/util.js";
+import { capitalizeFirst, idToInput } from "../util/util.js";
 
 let dragging = false;
-
-mainButtons.addEventListener('click', e => {
-    if ( e.target.tagName === "BUTTON" ) {
-        updateBtnSelection( e.target );
-    }
-});
 
 resetSelectionBtn.onclick = () => { createUtil.deselectAll(); };
 
 // Handle user selecting a new region type selector
 setRegionTypePanel.addEventListener('click', e => {
     if ( e.target.tagName === "BUTTON" ) {
-        const paths = svg.querySelectorAll('PATH.selected');
+        const paths = createUtil.getSelectedRegions();
         if ( paths.length > 0 ) {
             for ( const path of paths ) {
-                path.classList.remove( ...globalThis.regionTypes );
+                path.classList.remove( ...globalThis.regionTypes, "invisible" );
                 path.classList.add( e.target.id.substring( 0, e.target.id.length - 4 ) );
             }
-            createUtil.updateOutline();
             updateSelectionList();
             createUtil.deselectAll();
-        }
-    }
-});
-
-
-
-svg.addEventListener('mousedown', mouse => {
-    dragging = true;
-    switch ( mouse.button ) {
-        case 0:
-            mouse.target.classList.toggle("selected");
-            break;
-        case 2:
-            zoom( mouse, svg );
-            break;
-    }
-});
-
-svg.addEventListener('contextmenu', e => { e.preventDefault(); });
-
-document.addEventListener('mouseup', e => {
-    if ( dragging ) {
-        dragging = false;
-        if ( createUtil.getCenteredRegions().length > 0 ) {
-            updateSelectionList();
-            if ( showOutline.checked ) {
+            createUtil.refreshRegionSelection();
+            if ( createUtil.getCenteredRegions().length > 0 ) {
                 createUtil.updateOutline();
-                mapOutline.style.display = "block";
+            } else {
+                mapOutline.style.visibility = "hidden";
             }
         }
+    }
+});
+
+svg.addEventListener('mousedown', mouse => {
+    if ( mouse.button === 0 ) {
+        dragging = true;
+        if ( mouse.target.tagName === "path" ) {
+            mouse.target.classList.toggle("selected");
+            createUtil.refreshRegionSelection();
+        }
+    }
+});
+svg.addEventListener('mouseover', mouse => {
+    if ( mouse.button === 0 && dragging && mouse.target.tagName === "path" ) {
+        mouse.target.classList.add("selected");
+        createUtil.refreshRegionSelection();
+    }
+});
+svg.addEventListener('contextmenu', e => {
+    e.preventDefault();
+    zoom( e, svg );
+});
+
+document.addEventListener('mouseup', mouse => {
+    if ( dragging && mouse.button === 0 ) {
+        dragging = false;
+    }
+});
+
+showOutline.addEventListener('change', e => {
+    if ( showOutline.checked ) {
+        mapOutline.style.visibility = "visible";
+    } else {
+        mapOutline.style.visibility = "hidden";
     }
 });
 
@@ -65,7 +69,7 @@ document.addEventListener('mouseup', e => {
 function updateSelectionList() {
     selectedList.innerHTML = "";
     selectedList.style.display = "flex";
-    for ( const type of globalThis.regionTypes.filter( t => t !== "invisible" ) ) {
+    for ( const type of globalThis.regionTypes ) {
         const sort = {};
         const regions = svg.querySelectorAll(`PATH.${type}`);
         if ( regions.length ) {
@@ -101,40 +105,4 @@ function updateSelectionList() {
     
     // If no regions are selected, hide container
     if ( selectedList.innerHTML === "" ) selectedList.style.display = "none";
-}
-
-/**
- * Handles updating which modification button is selected
- * @param {HTMLButtonElement} btn
- */
-function updateBtnSelection( btn ) {
-    if ( btn === resetSelectionBtn ) return;
-    const selected = mainButtons.querySelector('.selected');
-    if ( selected ) selected.classList.remove("selected");
-    btn.classList.add("selected");
-    setRegionTypePanel.style.visibility = "hidden";
-    switch ( btn.value ) {
-        case "moving":
-            break;
-        case "setting":
-            setRegionTypePanel.style.visibility = "visible";
-            break;
-        default:
-            break;
-    }
-}
-
-function addRegionEventListeners() {
-    for ( const path of svg.querySelectorAll('PATH') ) {
-        path.addEventListener('mouseover', mouse => {
-            if ( mouse.button === 0 && dragging ) {
-                mouse.target.classList.add("selected");
-            }
-        });
-    }
-}
-
-export default {
-    addRegionEventListeners,
-    updateBtnSelection
 }
