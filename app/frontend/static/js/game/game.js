@@ -61,7 +61,7 @@ reviewMapButton.addEventListener('click', () => {
     gameUtil.enableTooltip();
     tooltip.removeChild( tooltip.firstChild );
     tooltip.style.fontWeight = "bold";
-    svg.addEventListener('mousemove', e => {
+    svg.addEventListener('pointermove', e => {
         switch ( e.target.tagName ) {
             case "path":
                 tooltip.textContent = idToInput( e.target.id );

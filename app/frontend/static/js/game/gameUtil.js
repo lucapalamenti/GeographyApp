@@ -106,9 +106,9 @@ function moveToolTip( e ) {
 const enableTooltip = () => {
     if ( !tooltipActive ) {
         tooltipActive = true;
-        svg.addEventListener('mousemove', moveToolTip);
+        svg.addEventListener('pointermove', moveToolTip);
         svg.addEventListener('scroll', moveToolTip);
-        svg.addEventListener('mouseout', e => {
+        svg.addEventListener('pointerout', e => {
             tooltip.style.display = "none" ;
         });
     }

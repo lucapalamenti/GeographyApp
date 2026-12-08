@@ -1,6 +1,6 @@
 import createUtil from "./createUtil.js";
 
-import { showOutline, setRegionTypePanel, resetSelectionBtn, mapOutline, svg, selectedList, topLeft, topRight, bottomLeft, bottomRight } from "./documentElements-create.js";
+import { showOutline, setRegionTypePanel, resetSelectionBtn, mapOutline, svg, selectedList, topLeft, topRight, bottomLeft, bottomRight, center } from "./documentElements-create.js";
 import { zoom } from "../mapManipulations.js";
 import { capitalizeFirst, idToInput } from "../util/util.js";
 
@@ -29,18 +29,18 @@ setRegionTypePanel.addEventListener('click', e => {
     }
 });
 
-svg.addEventListener('mousedown', mouse => {
-    if ( mouse.button === 0 ) {
+svg.addEventListener('pointerdown', pointer => {
+    if ( pointer.button === 0 ) {
         dragging = true;
-        if ( mouse.target.tagName === "path" ) {
-            mouse.target.classList.toggle("selected");
+        if ( pointer.target.tagName === "path" ) {
+            pointer.target.classList.toggle("selected");
             createUtil.refreshRegionSelection();
         }
     }
 });
-svg.addEventListener('mouseover', mouse => {
-    if ( mouse.button === 0 && dragging && mouse.target.tagName === "path" ) {
-        mouse.target.classList.add("selected");
+svg.addEventListener('pointerover', pointer => {
+    if ( pointer.button === 0 && dragging && pointer.target.tagName === "path" ) {
+        pointer.target.classList.add("selected");
         createUtil.refreshRegionSelection();
     }
 });
@@ -49,8 +49,8 @@ svg.addEventListener('contextmenu', e => {
     zoom( e, svg );
 });
 
-document.addEventListener('mouseup', mouse => {
-    if ( dragging && mouse.button === 0 ) {
+document.addEventListener('pointerup', pointer => {
+    if ( dragging && pointer.button === 0 ) {
         dragging = false;
     }
 });
@@ -61,6 +61,22 @@ showOutline.addEventListener('change', e => {
     } else {
         mapOutline.style.visibility = "hidden";
     }
+});
+
+center.addEventListener("pointerdown", e => {
+
+});
+
+center.addEventListener("pointermove", e => {
+
+});
+
+center.addEventListener("pointerup", e => {
+
+});
+
+topLeft.addEventListener("drag", e => {
+    console.log("dragging");
 });
 
 /**
