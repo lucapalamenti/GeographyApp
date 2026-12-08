@@ -78,6 +78,7 @@
 - zoom sensitivity
 - Use CSS transform tag to move regions like Alaska rather than changing it's coordinates
 - look into changing button panels to Radio buttons
+- use pointer events instead of mouse events
 
 # Changelog
 

@@ -1,4 +1,4 @@
-import { svg, mapName, mapTemplate, mapOutline, transformRegionsOutline, resizeBorder, topLeft, topRight, bottomLeft, bottomRight } from "./documentElements-create.js";
+import { svg, mapName, mapTemplate, mapOutline, transformRegionsOutline, resizeBorder, topLeft, topRight, bottomLeft, bottomRight, center } from "./documentElements-create.js";
 import { SVG_WIDTH, SVG_HEIGHT, SVG_PADDING } from "../variables.js";
 import { removeClassAll } from "../util/util.js";
 
@@ -98,6 +98,8 @@ function refreshRegionSelection() {
         bottomLeft.setAttribute('y', maxY);
         bottomRight.setAttribute('x', maxX);
         bottomRight.setAttribute('y', maxY);
+        center.setAttribute('cx', ( maxX + minX ) / 2 );
+        center.setAttribute('cy', ( maxY + minY ) / 2 );
         transformRegionsOutline.style.visibility = "visible";
     } else {
         transformRegionsOutline.style.visibility = "hidden";

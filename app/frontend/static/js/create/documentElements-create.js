@@ -32,6 +32,10 @@ export const mapOutline = document.getElementById('map-outline');
 /** @type {SVGGElement} */
 export const transformRegionsOutline = document.getElementById('transform-regions-outline');
 /** @type {SVGRectElement} */
+export const resizeBorder = document.getElementById("resize-border");
+/** @type {SVGRectElement} */
+export const center = document.getElementById("resize-center");
+/** @type {SVGRectElement} */
 export const topLeft = document.getElementById("resize-top-left");
 /** @type {SVGRectElement} */
 export const topRight = document.getElementById("resize-top-right");
@@ -39,8 +43,6 @@ export const topRight = document.getElementById("resize-top-right");
 export const bottomLeft = document.getElementById("resize-bottom-left");
 /** @type {SVGRectElement} */
 export const bottomRight = document.getElementById("resize-bottom-right");
-/** @type {SVGRectElement} */
-export const resizeBorder = document.getElementById("resize-border");
 
 /** @type {HTMLDivElement} */
 export const selectedList = document.getElementById('selected-list');
