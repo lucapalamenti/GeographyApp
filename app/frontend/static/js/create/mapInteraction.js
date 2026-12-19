@@ -39,7 +39,7 @@ svg.addEventListener('pointerdown', pointer => {
     }
 });
 svg.addEventListener('pointerover', pointer => {
-    if ( pointer.button === 0 && dragging && pointer.target.tagName === "path" ) {
+    if ( pointer.buttons === 1 && dragging && pointer.target.tagName === "path" ) {
         pointer.target.classList.add("selected");
         createUtil.refreshRegionSelection();
     }
@@ -96,7 +96,7 @@ const updateSelectionPosition = debounce( (translateX, translateY) => {
     for ( const region of selectedRegions ) {
         region.style.transform = `translate( ${translateX}px, ${translateY}px )`;
     }
-}, 50);
+}, 25);
 
 /**
  * Reset selected regions list and add all currently selected regions
