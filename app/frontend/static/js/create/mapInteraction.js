@@ -1,8 +1,8 @@
 import createUtil from "./createUtil.js";
 
-import { showOutline, setRegionTypePanel, resetSelectionBtn, mapOutline, svg, selectedList, topLeft, topRight, bottomLeft, bottomRight, center } from "./documentElements-create.js";
+import { showOutline, setRegionTypePanel, resetSelectionBtn, mapOutline, svg, selectedList, topLeft, topRight, bottomLeft, bottomRight, center, transformRegionsOutline } from "./documentElements-create.js";
 import { zoom } from "../mapManipulations.js";
-import { capitalizeFirst, idToInput } from "../util/util.js";
+import { capitalizeFirst, debounce, idToInput } from "../util/util.js";
 
 let dragging = false;
 
@@ -53,6 +53,9 @@ document.addEventListener('pointerup', pointer => {
     if ( dragging && pointer.button === 0 ) {
         dragging = false;
     }
+    if ( moving ) {
+        moving = false;
+    }
 });
 
 showOutline.addEventListener('change', e => {
@@ -63,21 +66,37 @@ showOutline.addEventListener('change', e => {
     }
 });
 
+
+let moving = false;
+/** @type {DOMRect} */
+let startBBox;
+let translateX = 0, translateY = 0;
 center.addEventListener("pointerdown", e => {
-
+    moving = true;
+    translateX = 0;
+    translateY = 0;
+    startBBox = transformRegionsOutline.getBBox();
 });
 
-center.addEventListener("pointermove", e => {
-
+svg.addEventListener("pointermove", e => {
+    if ( moving ) {
+        const point = new DOMPoint( e.clientX, e.clientY );
+        const svgPoint = point.matrixTransform( svg.getScreenCTM().inverse() );
+        const startX = startBBox.x + startBBox.width / 2;
+        const startY = startBBox.y + startBBox.height / 2;
+        translateX = svgPoint.x - startX;
+        translateY = svgPoint.y - startY;
+        transformRegionsOutline.style.transform = `translate( ${translateX}px, ${translateY}px )`;
+        updateSelectionPosition( translateX, translateY );
+    }
 });
 
-center.addEventListener("pointerup", e => {
-
-});
-
-topLeft.addEventListener("drag", e => {
-    console.log("dragging");
-});
+const updateSelectionPosition = debounce( (translateX, translateY) => {
+    const selectedRegions = svg.querySelectorAll( 'PATH.selected' );
+    for ( const region of selectedRegions ) {
+        region.style.transform = `translate( ${translateX}px, ${translateY}px )`;
+    }
+}, 50);
 
 /**
  * Reset selected regions list and add all currently selected regions
@@ -92,7 +111,7 @@ function updateSelectionList() {
             // Create type header
             const h3 = document.createElement('H3');
             h3.textContent = capitalizeFirst( type );
-            selectedList.appendChild(h3);
+            selectedList.appendChild( h3 );
             // Add regions to its parent's list
             regions.forEach( pathElement => {
                 let parentGroupId = pathElement.parentElement.parentElement.id;
