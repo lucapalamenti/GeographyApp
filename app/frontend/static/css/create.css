@@ -30,7 +30,7 @@ main {
                 position: absolute;
                 top: 0;
                 left: -100%;
-                transform: translate(calc(-100% + 15px), -2px);
+                translate: calc(-100% + 15px) -2px;
                 width: 150px;
                 background-color: var(--green-1);
                 border: 3px solid var(--green-2);

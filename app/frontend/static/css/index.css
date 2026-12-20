@@ -69,7 +69,7 @@
     position: fixed;
     bottom: 5%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    translate: -50% -50%;
 }
 #map-section.delete-toggle #delete-popup {
     display: block;
@@ -84,7 +84,7 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    translate: -50% -50%;
 }
 
 #map-section.delete-toggle #delete-map-btn {

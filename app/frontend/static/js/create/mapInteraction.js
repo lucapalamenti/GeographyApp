@@ -86,7 +86,7 @@ svg.addEventListener("pointermove", e => {
         const startY = startBBox.y + startBBox.height / 2;
         translateX = svgPoint.x - startX;
         translateY = svgPoint.y - startY;
-        transformRegionsOutline.style.transform = `translate( ${translateX}px, ${translateY}px )`;
+        transformRegionsOutline.style.translate = `${translateX}px ${translateY}px`;
         updateSelectionPosition( translateX, translateY );
     }
 });

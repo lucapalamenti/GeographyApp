@@ -76,9 +76,9 @@ const showLabel = ( path, e, center, timeout ) => {
     p.textContent = idToInput( path.getAttribute('id') );
     if ( center ) {
         const rect = path.getBoundingClientRect();
-        p.style.transform = `translate( calc( -50% + ${rect.left + rect.width / 2 + scrollX}px ), calc( -50% + ${rect.top + rect.height / 2 + scrollY}px ) )`;
+        p.style.translate = `calc( -50% + ${rect.left + rect.width / 2 + scrollX}px ) calc( -50% + ${rect.top + rect.height / 2 + scrollY}px )`;
     } else {
-        p.style.transform = `translate( calc( -50% + ${e.clientX}px ), calc( -120% + ${e.clientY + window.scrollY}px ) )`;
+        p.style.translate = `calc( -50% + ${e.clientX}px ) calc( -120% + ${e.clientY + window.scrollY}px )`;
     }
     p.addEventListener('contextmenu', e => { e.preventDefault() });
     tooltip.before( p );
@@ -97,7 +97,7 @@ const showLabel = ( path, e, center, timeout ) => {
  */
 function moveToolTip( e ) {
     tooltip.style.display = "block";
-    tooltip.style.transform = `translate( calc( -50% + ${e.clientX}px ), calc( 60% + ${e.clientY + window.scrollY}px ) )`;
+    tooltip.style.translate = `calc( -50% + ${e.clientX}px ) calc( 60% + ${e.clientY + window.scrollY}px )`;
 }
 
 /**
